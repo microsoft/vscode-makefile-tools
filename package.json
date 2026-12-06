@@ -941,7 +941,7 @@
     "typescript": "^5.0.2",
     "vrsource-tslint-rules": "^6.0.0",
     "vscode-nls-dev": "^3.3.2",
-    "glob": "^7.1.6",
+    "glob": "^14.0.6",
     "gulp": "^4.0.2",
     "gulp-eslint": "^6.0.0",
     "gulp-filter": "^6.0.0",
