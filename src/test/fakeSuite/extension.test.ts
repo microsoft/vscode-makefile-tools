@@ -255,6 +255,52 @@ suite("Configuration settings", () => {
   });
 });
 
+suite("makefile:hasConfigurations context key", () => {
+  // Issue #845: the configuration pencil must not depend on makefile:fullFeatureSet alone,
+  // which stays off when the implicit "Default" configuration has no makefile.
+  test("Follows the makefile.configurations setting", async function (this: Mocha.Context) {
+    this.timeout(100000);
+    const workspaceConfig: vscode.WorkspaceConfiguration =
+      vscode.workspace.getConfiguration("makefile");
+    const originalConfigurations: any =
+      workspaceConfig.inspect("configurations")?.workspaceValue;
+    const commands: any = vscode.commands;
+    const originalExecuteCommand: any = commands.executeCommand;
+    let hasConfigurations: boolean | undefined;
+    commands.executeCommand = (command: string, ...args: any[]): any => {
+      if (
+        command === "setContext" &&
+        args[0] === "makefile:hasConfigurations"
+      ) {
+        hasConfigurations = args[1];
+      }
+      return originalExecuteCommand.call(vscode.commands, command, ...args);
+    };
+    const waitForContext: (expected: boolean) => Promise<void> = async (
+      expected: boolean
+    ): Promise<void> => {
+      for (let i: number = 0; i < 100 && hasConfigurations !== expected; i++) {
+        await new Promise<void>((resolve) => setTimeout(resolve, 100));
+      }
+    };
+
+    try {
+      await workspaceConfig.update("configurations", []);
+      await waitForContext(false);
+      expect(hasConfigurations).to.equal(false);
+
+      await workspaceConfig.update("configurations", [
+        { name: "Server", makeDirectory: "./" },
+      ]);
+      await waitForContext(true);
+      expect(hasConfigurations).to.equal(true);
+    } finally {
+      commands.executeCommand = originalExecuteCommand;
+      await workspaceConfig.update("configurations", originalConfigurations);
+    }
+  });
+});
+
 suite("Launch configuration string comparison", () => {
   test("areLaunchConfigurationStringsEqual - same strings", () => {
     const str1 = "c:\\Users\\test\\project>out()";

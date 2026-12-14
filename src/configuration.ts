@@ -1503,6 +1503,15 @@ export async function readMakefileConfigurations(): Promise<void> {
       return k.name;
     }
   );
+
+  // The configuration picker must stay reachable when named configurations exist, even if the
+  // implicit "Default" one has no makefile (which turns off makefile:fullFeatureSet).
+  await vscode.commands.executeCommand(
+    "setContext",
+    "makefile:hasConfigurations",
+    makefileConfigurationNames.length > 0
+  );
+
   if (makefileConfigurationNames.length > 0) {
     logger.message(
       localize(

@@ -651,7 +651,7 @@
         {
           "id": "makefile__viewContainer",
           "title": "Makefile",
-          "when": "makefile:fullFeatureSet",
+          "when": "makefile:fullFeatureSet || makefile:hasConfigurations",
           "icon": "res/viewcontainer.svg"
         }
       ]
@@ -729,7 +729,7 @@
         },
         {
           "command": "makefile.setBuildConfiguration",
-          "when": "makefile:fullFeatureSet"
+          "when": "makefile:fullFeatureSet || makefile:hasConfigurations"
         },
         {
           "command": "makefile.setBuildTarget",
@@ -848,7 +848,7 @@
         },
         {
           "command": "makefile.outline.setBuildConfiguration",
-          "when": "makefile:fullFeatureSet && view == makefile.outline && viewItem =~ /nodeType=configuration/",
+          "when": "(makefile:fullFeatureSet || makefile:hasConfigurations) && view == makefile.outline && viewItem =~ /nodeType=configuration/",
           "group": "inline@1"
         },
         {
