@@ -6,6 +6,10 @@ Improvements:
 
 - Improve dryrun parsing to support single-quoted tool paths. mingw-make now working. [#739](https://github.com/microsoft/vscode-makefile-tools/issues/739) [@vannaka](https://github.com/vannaka)
 
+Bug Fixes:
+
+- Fix the missing configuration pencil icon when `makefile.configurations` is defined without a "Default" configuration. [#845](https://github.com/microsoft/vscode-makefile-tools/issues/845)
+
 ## 0.12
 
 Improvements:
